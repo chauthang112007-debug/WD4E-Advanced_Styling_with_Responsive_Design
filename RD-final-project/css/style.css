@@ -1,35 +1,94 @@
-html{
-    scroll-behavior: smooth;
+/* ===== Mobile view (default, mobile-first: no media query) ===== */
+html {
+  scroll-behavior: smooth;
 }
+
 body {
-    background-color: #dedede;
-    padding: 5px;
-    margin: 15px;
-    font-size: 25px;
-    font-family:Arial, sans-serif;
+  background-color: #dedede;
+  color: #1b2a41;
+  padding: 5px;
+  margin: 15px;
+  font-size: 18px;
+  font-family: Arial, sans-serif;
 }
 
 h1 {
-    text-align: center;
-    font-family:Arial, sans-serif;
-    font-size: 1.95em;
+  text-align: center;
+  font-family: Arial, sans-serif;
+  font-size: 1.95em;
 }
 
-h2{
-    text-align:center;
-  }
-
-li{
-    margin-top: 20px;
+/* one column grid with a 10px gap between rows and columns */
+.grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 10px;
 }
 
-img{
-    border: 5px solid blue;
-    border-radius: 35px;
-    width: 100%;
+figure {
+  margin: 0;
+  padding: 15px;
+  background-color: #ffffff;
+  color: #1b2a41;
+  border: 5px solid #324a5f;
+  border-radius: 20px;
+  text-align: center;
+  overflow: hidden;
+}
+
+img {
+  width: 100%;
+  height: auto;
+  border: 5px solid #324a5f;
+  border-radius: 35px;
+  box-sizing: border-box;
+}
+
+footer {
+  text-align: center;
+  margin-top: 20px;
+}
+
+/* ===== Tablet view: 772px and up ===== */
+@media (min-width: 772px) {
+  .grid {
+    grid-template-columns: 1fr 1fr;
   }
 
-.label{
-    text-align: center;
-    font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+  figure {
+    border-radius: 50%;
+    padding: 12%;
+  }
+
+  figure:last-child {
+    grid-column: 1 / -1;
+  }
+}
+
+/* ===== Large screen view: 992px and up ===== */
+@media (min-width: 992px) {
+  figure {
+    border-radius: 0;
+    padding: 15px;
+  }
+
+  figure:nth-child(3n) {
+    grid-column: 1 / -1;
+  }
+}
+
+/* ===== User prefers reduced motion ===== */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+/* ===== User prefers a dark color scheme ===== */
+@media (prefers-color-scheme: dark) {
+  figure {
+    background-color: #1f1f1f;
+    color: #ffe066;
+    border-color: #000000;
+  }
 }
