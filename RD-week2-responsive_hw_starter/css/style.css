@@ -142,3 +142,25 @@ header {
 .child:hover .label {
     display: block;
 } */
+/* Query #1: Tablet View - from 772px */
+@media (min-width: 772px) {
+  div {
+    display: inline-block;
+    vertical-align: top;
+    width: 45%;
+    margin: 1%;
+  }
+
+  img {
+    max-height: 30vh;
+    max-width: 100%;
+    width: auto;
+  }
+}
+
+/* Query #2: Large Screen View - from 998px */
+@media (min-width: 998px) {
+  div {
+    width: 30%;
+  }
+}
